@@ -1,4 +1,4 @@
-name: Build e4all 2.6.1-beta (Minecraft 1.20.1)
+name: Build e4all 2.6.1-beta (Minecraft 1.20.1 Forge)
 
 on:
   push:
@@ -13,12 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: e4all-1.20.1-${{ github.ref }}
+  group: e4all-forge-1.20.1-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Build Fabric 1.20.1
+    name: Build Forge 1.20.1
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -35,15 +35,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Fabric mod
-        run: ./gradlew --no-daemon --stacktrace :fabric:build
+      - name: Build Forge mod
+        run: ./gradlew --no-daemon --stacktrace :forge-legacy:build
 
       - name: Upload built mod jars
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e4all-2.6.1-beta-mc1.20.1-fabric
+          name: e4all-2.6.1-beta-mc1.20.1-forge
           path: |
-            fabric/build/libs/*.jar
+            forge-legacy/build/libs/*.jar
           if-no-files-found: warn
           retention-days: 14
