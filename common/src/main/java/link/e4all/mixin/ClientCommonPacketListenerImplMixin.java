@@ -8,10 +8,7 @@ import link.e4all.voice.VoiceControl;
 import link.e4all.voice.VoiceControlPayload;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl;
 import net.minecraft.network.Connection;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,15 +17,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(ClientCommonPacketListenerImpl.class)
+@Mixin(targets = "net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl")
 public class ClientCommonPacketListenerImplMixin {
 
     @Shadow
     protected Connection connection;
 
-    @Inject(method = "handleCustomPayload(Lnet/minecraft/network/protocol/common/ClientboundCustomPayloadPacket;)V",
-            at = @At("HEAD"), cancellable = true, require = 0)
-    private void e4all$handleVoicePayload(ClientboundCustomPayloadPacket packet, CallbackInfo ci) {
+    @Inject(method = "handleCustomPayload", at = @At("HEAD"), cancellable = true, require = 0)
+    private void e4all$handleVoicePayload(@Coerce Object packet, CallbackInfo ci) {
         try {
             byte[] data = VoiceControlPayload.consumePacketData(packet);
             if (data == VoiceControlPayload.ALREADY_HANDLED) {
