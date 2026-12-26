@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "*"
+loaderVersion = "[47,)"
 license = "MIT"
 
 [[mods]]
@@ -19,13 +19,13 @@ config = "e4all.mixins.json"
 [[dependencies.e4all]]
 modId = "forge"
 mandatory = true
-versionRange = "*"
+versionRange = "[47.3.0,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.e4all]]
 modId = "minecraft"
 mandatory = true
-versionRange = "${minecraftRange}"
+versionRange = "[1.20.1,1.20.2)"
 ordering = "NONE"
 side = "BOTH"
